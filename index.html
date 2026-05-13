@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics: Large Numbers (Grade 5)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        :root { --primary-blue: #003366; --secondary-blue: #00509E; --light-blue: #E6F0FA; --white: #FFFFFF; --text-dark: #1A1A1A; --accent-blue: #4A90E2; }
+        body { font-family: 'Times New Roman', Times, serif; background: linear-gradient(135deg, var(--white) 0%, var(--light-blue) 100%); color: var(--text-dark); line-height: 1.6; min-height: 100vh; padding-top: 80px; }
+        header { position: fixed; top: 0; left: 0; width: 100%; background-color: var(--primary-blue); color: var(--white); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); z-index: 1000; }
+        .header-title { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+        .timer-container { display: flex; align-items: center; background-color: var(--white); color: var(--primary-blue); padding: 8px 20px; border-radius: 30px; font-weight: bold; font-size: 1.2rem; border: 2px solid var(--accent-blue); box-shadow: 0 0 10px rgba(74, 144, 226, 0.5); }
+        .timer-container span { margin-left: 10px; font-variant-numeric: tabular-nums; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        section { background-color: var(--white); border-top: 5px solid var(--secondary-blue); border-radius: 8px; padding: 30px; margin-bottom: 30px; box-shadow: 0 10px 20px rgba(0, 51, 102, 0.08); transition: transform 0.3s ease; }
+        section:hover { transform: translateY(-2px); }
+        h1, h2, h3 { color: var(--primary-blue); margin-bottom: 15px; border-bottom: 1px solid var(--light-blue); padding-bottom: 5px; }
+        h1 { font-size: 2.2rem; } h2 { font-size: 1.8rem; }
+        .intro-text { font-size: 1.2rem; color: var(--secondary-blue); font-style: italic; margin-bottom: 20px; text-align: center; }
+        .table-container { overflow-x: auto; margin: 20px 0; border-radius: 8px; box-shadow: 0 0 15px rgba(0, 51, 102, 0.1); }
+        table { width: 100%; border-collapse: collapse; text-align: center; font-size: 1.1rem; }
+        th, td { padding: 15px; border: 1px solid var(--light-blue); }
+        th { background-color: var(--primary-blue); color: var(--white); font-weight: bold; text-transform: uppercase; font-size: 0.9rem; }
+        tr:nth-child(even) { background-color: var(--light-blue); }
+        .highlight-row td { font-size: 1.5rem; font-weight: bold; color: var(--secondary-blue); }
+        .shapes-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin: 30px 0; }
+        .number-node { display: flex; flex-direction: column; align-items: center; }
+        .digit-circle { width: 60px; height: 60px; background-color: var(--primary-blue); color: var(--white); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.8rem; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.2); position: relative; z-index: 2; }
+        .value-box { background-color: var(--light-blue); color: var(--primary-blue); padding: 5px 15px; border-radius: 4px; margin-top: -10px; padding-top: 15px; font-weight: bold; border: 1px solid var(--accent-blue); z-index: 1; }
+        .math-operator { display: flex; align-items: center; font-size: 2rem; color: var(--secondary-blue); font-weight: bold; }
+        .graph-container { margin: 30px 0; padding: 20px; border: 1px solid var(--light-blue); border-radius: 8px; background: #fafcff; }
+        .bar-row { display: flex; align-items: center; margin-bottom: 15px; }
+        .bar-label { width: 120px; font-weight: bold; color: var(--primary-blue); }
+        .bar-track { flex-grow: 1; background-color: var(--light-blue); height: 30px; border-radius: 15px; overflow: hidden; position: relative; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, var(--secondary-blue), var(--accent-blue)); display: flex; align-items: center; justify-content: flex-end; padding-right: 15px; color: var(--white); font-weight: bold; font-size: 0.9rem; transition: width 1s ease-in-out; }
+        .quiz-container { background-color: var(--light-blue); padding: 25px; border-radius: 8px; border-left: 5px solid var(--primary-blue); }
+        .question { margin-bottom: 20px; }
+        .question p { font-weight: bold; font-size: 1.2rem; margin-bottom: 10px; color: var(--primary-blue); }
+        input[type="text"] { width: 100%; padding: 10px; font-family: 'Times New Roman', Times, serif; font-size: 1.1rem; border: 2px solid #ccc; border-radius: 4px; transition: border-color 0.3s; }
+        input[type="text"]:focus { outline: none; border-color: var(--secondary-blue); }
+        .btn { background-color: var(--primary-blue); color: var(--white); border: none; padding: 12px 25px; font-size: 1.1rem; font-family: 'Times New Roman', Times, serif; font-weight: bold; border-radius: 5px; cursor: pointer; transition: background-color 0.3s, transform 0.1s; display: block; width: 100%; margin-top: 15px; }
+        .btn:hover { background-color: var(--secondary-blue); }
+        .btn:active { transform: scale(0.98); }
+        #feedback { margin-top: 20px; padding: 15px; border-radius: 5px; font-weight: bold; text-align: center; font-size: 1.2rem; display: none; }
+        .feedback-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .feedback-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        @media (max-width: 768px) { .shapes-container { flex-direction: column; align-items: center; } .math-operator { transform: rotate(90deg); margin: 10px 0; } th, td { padding: 10px 5px; font-size: 0.9rem; } .highlight-row td { font-size: 1.2rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-title">Mathematics: Unit 1 - Whole Numbers</div>
+        <div class="timer-container">
+            Reading Time Left: <span id="timer">10:00</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <section>
+            <h1>Lesson 1.1: Reading & Writing Large Numbers</h1>
+            <p class="intro-text">"Mathematics is the language with which God has written the universe." – Galileo Galilei</p>
+            <p>Welcome to Grade 5 Mathematics! Today, we are stepping beyond thousands and entering the fascinating world of <strong>millions</strong>. By the end of this 10-minute session, you will be able to read, write, and understand the value of numbers up to the hundred-millions!</p>
+            <br>
+            <h3>Learning Objectives:</h3>
+            <ul>
+                <li>Identify the place value of digits exceeding 1,000,000.</li>
+                <li>Read and write large numbers in figures and words.</li>
+                <li>Express numbers in expanded form.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>1. The Place Value Chart</h2>
+            <p>To read a large number, we group the digits into "periods" (groups of three), separated by commas. Let's look at the number <strong>12,345,678</strong> in our Academic Place Value Chart.</p>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th colspan="3" style="background-color: #002244;">Millions Period</th>
+                            <th colspan="3" style="background-color: #003366;">Thousands Period</th>
+                            <th colspan="3" style="background-color: #004488;">Ones Period</th>
+                        </tr>
+                        <tr>
+                            <th>Hundred Millions</th>
+                            <th>Ten Millions</th>
+                            <th>Millions</th>
+                            <th>Hundred Thousands</th>
+                            <th>Ten Thousands</th>
+                            <th>Thousands</th>
+                            <th>Hundreds</th>
+                            <th>Tens</th>
+                            <th>Ones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="highlight-row">
+                            <td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+                        </tr>
+                        <tr>
+                            <td>-</td><td>10,000,000</td><td>2,000,000</td><td>300,000</td><td>40,000</td><td>5,000</td><td>600</td><td>70</td><td>8</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><strong>Read as:</strong> <em>Twelve million, three hundred forty-five thousand, six hundred seventy-eight.</em></p>
+        </section>
+
+        <section>
+            <h2>2. Expanded Form</h2>
+            <p>Expanded form is a way to write numbers by showing the value of each digit. Let's take apart the number <strong>47,236,158</strong> using geometric visual nodes.</p>
+            <div class="shapes-container">
+                <div class="number-node"><div class="digit-circle">4</div><div class="value-box">40,000,000</div></div>
+                <div class="math-operator">+</div>
+                <div class="number-node"><div class="digit-circle">7</div><div class="value-box">7,000,000</div></div>
+                <div class="math-operator">+</div>
+                <div class="number-node"><div class="digit-circle">2</div><div class="value-box">200,000</div></div>
+                <div class="math-operator">+</div>
+                <div class="number-node"><div class="digit-circle">3</div><div class="value-box">30,000</div></div>
+                <div class="math-operator">+</div>
+                <div class="number-node" style="opacity: 0.7;"><div class="digit-circle">...</div><div class="value-box">and so on</div></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Why Do We Need Large Numbers?</h2>
+            <p>Large numbers are everywhere! We use them to measure distances in space, count money, and track the populations of entire countries. Look at the bar graph below showing approximate populations.</p>
+            <div class="graph-container">
+                <h3 style="text-align: center; border:none; margin-bottom: 20px;">Estimated Populations (2024)</h3>
+                <div class="bar-row"><div class="bar-label">Thailand</div><div class="bar-track"><div class="bar-fill" style="width: 21%;">71,800,000</div></div></div>
+                <div class="bar-row"><div class="bar-label">Japan</div><div class="bar-track"><div class="bar-fill" style="width: 37%;">123,200,000</div></div></div>
+                <div class="bar-row"><div class="bar-label">United States</div><div class="bar-track"><div class="bar-fill" style="width: 100%;">334,900,000</div></div></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. Knowledge Assessment (Exit Ticket)</h2>
+            <div class="quiz-container">
+                <form id="assessmentForm">
+                    <div class="question"><p>Q1: What is the place value of the digit <strong>7</strong> in the number 47,236,158?</p><input type="text" id="q1" placeholder="e.g., Millions, Thousands, etc." required></div>
+                    <div class="question"><p>Q2: Write the number <strong>23,456,789</strong> in words.</p><input type="text" id="q2" placeholder="Type the words here..." required></div>
+                    <div class="question"><p>Q3: If a number has a 5 in the ten-millions place, what is the value of that 5?</p><input type="text" id="q3" placeholder="Write the number in figures (e.g., 100)" required></div>
+                    <button type="button" class="btn" onclick="checkAnswers()">Submit Assessment</button>
+                </form>
+                <div id="feedback"></div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let totalSeconds = 10 * 60;
+        const timerDisplay = document.getElementById('timer');
+        const countdown = setInterval(() => {
+            if (totalSeconds <= 0) { clearInterval(countdown); timerDisplay.innerHTML = "00:00 (Time's Up!)"; timerDisplay.style.color = "#ff4d4d"; return; }
+            totalSeconds--;
+            let minutes = Math.floor(totalSeconds / 60); let seconds = totalSeconds % 60;
+            timerDisplay.innerHTML = `${minutes < 10 ? "0" + minutes : minutes}:${seconds < 10 ? "0" + seconds : seconds}`;
+            if(totalSeconds < 60) timerDisplay.style.color = "#ff9900"; 
+        }, 1000);
+
+        function checkAnswers() {
+            const q1 = document.getElementById('q1').value.toLowerCase().trim();
+            const q2 = document.getElementById('q2').value.toLowerCase().trim();
+            const q3 = document.getElementById('q3').value.replace(/,/g, '').trim();
+            const feedbackBox = document.getElementById('feedback');
+            let score = 0; let errors = [];
+
+            if (q1.includes("million") && !q1.includes("ten")) score++; else errors.push("Q1: Remember, the 7 is in the Millions place.");
+            if (q2.includes("twenty") && q2.includes("three") && q2.includes("million") && q2.includes("four") && q2.includes("hundred")) score++; else errors.push("Q2: Double check your spelling for 23,456,789 in words.");
+            if (q3 === "50000000") score++; else errors.push("Q3: A 5 in the ten-millions place is equal to 50,000,000.");
+
+            feedbackBox.style.display = "block";
+            if (score === 3) { feedbackBox.className = "feedback-success"; feedbackBox.innerHTML = "🌟 Excellent work! You got 3/3 correct. You are a Large Numbers Master! 🌟"; } 
+            else { feedbackBox.className = "feedback-error"; feedbackBox.innerHTML = `You got ${score}/3 correct. Let's review:<br> <span style="font-size:0.9rem; font-weight:normal;">${errors.join('<br>')}</span>`; }
+        }
+    </script>
+</body>
+</html>
